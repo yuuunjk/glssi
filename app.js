@@ -233,6 +233,22 @@
     });
   }
 
+  /* 줄노트 한 줄 — 기준 실선과 가운데 파선을 한 SVG 좌표계(mm)에 그린다.
+     예시 줄·연습 줄 모두 같은 함수로 그리므로 두 줄의 줄 높이·실선 위치·보조선 간격이 구조적으로 같다. */
+  var LRULE_Q = 0.16, LGUIDE_Q = 0.14;            // 실선 0.336mm · 파선 0.294mm (cqw)
+  var LDASH_Q = 0.34, LPER_Q = 0.92;              // 파선 한 칸 0.714mm · 되풀이 1.932mm
+  function lineSvg(lhMm, midCqw) {
+    var W = 210 - 2 * 4.8 * MM;                   // 줄 폭(mm) — 시트 좌우 여백 4.8cqw
+    var rule = LRULE_Q * MM, dh = LGUIDE_Q * MM;
+    var yc = lhMm - rule - midCqw * MM - dh / 2;  // 파선 중심(줄 위에서)
+    return '<svg class="lnd" viewBox="0 0 ' + W.toFixed(2) + ' ' + lhMm + '" preserveAspectRatio="none" aria-hidden="true">'
+      + '<rect class="rl" x="0" y="' + (lhMm - rule).toFixed(3) + '" width="' + W.toFixed(2) + '" height="' + rule.toFixed(3) + '"/>'
+      + '<line class="gm" x1="0" y1="' + yc.toFixed(3) + '" x2="' + W.toFixed(2) + '" y2="' + yc.toFixed(3) + '"'
+      + ' stroke-width="' + dh.toFixed(3) + '" stroke-dasharray="' + (LDASH_Q * MM).toFixed(3) + ' '
+      + ((LPER_Q - LDASH_Q) * MM).toFixed(3) + '"/>'
+      + '</svg>';
+  }
+
   function renderLined() {
     var st = STEPS.s3;
     var lh = state.line / MM;
@@ -257,14 +273,16 @@
     sheet.style.setProperty('--fs', fs.toFixed(4) + 'cqw');
     sheet.style.setProperty('--k', k.toFixed(4));
     sheet.style.setProperty('--mid', mid.toFixed(4) + 'cqw');
+    sheet.style.setProperty('--rule', LRULE_Q + 'cqw');
     sheet.className = 'sheet-in lined-mode guide-mode' + (state.lguide ? '' : ' no-guide');
 
+    var svg = lineSvg(state.line, mid);
     sheet.innerHTML = headerHtml(st)
       + '<div class="sbody">' + groupOf(rows).map(function (grp, gi) {
           return '<div class="blk">' + blockHeadHtml(gi) + grp.map(function (s) {
             return '<div class="lb">'
-              + '<div class="lline mod"><i class="gm"></i><span class="ls">' + esc(s) + '</span></div>'
-              + '<div class="lline"><i class="gm"></i></div>'
+              + '<div class="lline mod">' + svg + '<span class="ls">' + esc(s) + '</span></div>'
+              + '<div class="lline">' + svg + '</div>'
               + '</div>';
           }).join('') + '</div>';
         }).join('') + '</div>' + footerHtml(st);

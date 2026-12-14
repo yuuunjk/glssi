@@ -180,14 +180,16 @@ i{font-style:normal}
   transform:translate(calc(var(--cell) / 2 - 50% + var(--dx,0em) + var(--mvx,0em)),
                       calc(var(--cell) / 2 - var(--mfs) / 2 + var(--dy,0em) + var(--mvy,0em) + var(--bias,0em)))}
 
-/* 줄노트 */
+/* 줄노트 — 기준 실선과 가운데 파선을 줄마다 SVG 하나에 함께 그린다.
+   예시 줄·연습 줄이 같은 좌표로 그려지므로 두 줄의 줄 높이·실선 위치·보조선 간격이 정확히 같다
+   (배경 그라디언트를 쓰면 브라우저가 1px 격자로 반올림해 줄마다 보조선이 0.5px씩 어긋났다). */
 .lb{flex:none}
-.lline{position:relative;height:var(--lh);border-bottom:.16cqw solid #BFB29D}
-.lline .gm{position:absolute;left:0;right:0;bottom:calc(var(--mid,2.6cqw));height:.14cqw;
-  background-image:repeating-linear-gradient(90deg,var(--w-guide) 0 .34cqw,transparent .34cqw .92cqw)}
-/* 예시 줄도 연습 줄과 똑같은 가운데 파선을 글자 뒤에 깐다(글자는 그 위에 그려져 또렷하다).
-   보조선 끄기 — 예시 줄·연습 줄 모두 파선 없이 실선만 */
-.sheet-in.no-guide .lline .gm{display:none}
+.lline{position:relative;height:var(--lh)}
+.lline .lnd{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.lline .lnd .rl{fill:#BFB29D}
+.lline .lnd .gm{stroke:var(--w-guide);opacity:var(--guide-a)}
+/* 보조선 끄기 — 예시 줄·연습 줄 모두 파선 없이 실선만 */
+.sheet-in.no-guide .lline .lnd .gm{display:none}
 .lline .ls{position:absolute;left:0;top:0;display:block;white-space:nowrap;
   font-family:'GangwonModu';font-weight:400;font-size:var(--fs);line-height:1;color:#332C24;letter-spacing:0;
   transform:translateY(calc(var(--lh) - var(--fs) * var(--k,0.86) + var(--kadj,0em)))}
@@ -244,7 +246,7 @@ i{font-style:normal}
     <button class="btn primary pbtn" data-print><span aria-hidden="true">🖨️</span>인쇄하기</button>
   </div>
 </div>
-<script src="data.js?v=1.0.0-6"></script>
-<script src="app.js?v=1.0.0-6"></script>
+<script src="data.js?v=1.0.0-7"></script>
+<script src="app.js?v=1.0.0-7"></script>
 </body>
 </html>
