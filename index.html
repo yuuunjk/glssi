@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바른글씨 · A4 한 장 쓰기 학습지</title>
+<meta name="description" content="예비 초3를 위한 3단계 바른글씨 학습지. 매일 한 장 새로 뽑아 A4로 바로 인쇄합니다.">
+<meta name="theme-color" content="#F6F0E4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="바른글씨">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="preload" href="assets/GangwonModuLight-sub.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'BusanDandi';src:url('assets/BusanDandiM-sub.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'BusanDandi';src:url('assets/BusanDandiB-sub.woff2') format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:'Barun';src:url('assets/NanumBarunGothic-sub.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'Barun';src:url('assets/NanumBarunGothicBold-sub.woff2') format('woff2');font-weight:700;font-display:block}
+/* 교본 서체 — 강원교육모두체 Light · 이 앱이 그리는 모든 글자를 담은 부분집합 */
+@font-face{font-family:'GangwonModu';src:url('assets/GangwonModuLight-sub.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:block}
+
+:root{
+  --bg:#F6F0E4; --bg-2:#FBF6EB; --paper:#FFFDF8; --card:#FFFCF6;
+  --line:#E4D8C2; --line-2:#EFE6D4;
+  --ink:#2E2820; --ink-2:#6C6153; --muted:#9B9082;
+  --w-ink:#2B2620; --w-grid:#C4B8A4; --w-guide:#D8CCB8; --w-soft:#8C8071;
+  --guide-a:1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{background:#E9E1D2;font-family:'Barun',sans-serif;color:var(--ink);font-weight:400;
+  letter-spacing:-0.012em;word-break:keep-all;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+select{font:inherit;color:inherit;background:none;border:0;appearance:none;cursor:pointer;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+i{font-style:normal}
+
+/* ── 화면 골격 ── */
+.app{height:100dvh;height:100svh;max-width:520px;margin:0 auto;background:var(--bg);
+  display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;
+  grid-template-areas:"head" "stage" "foot"}
+
+/* 머리 */
+.head{grid-area:head;padding:14px 18px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:grid;place-items:center;background:#332B22;color:#FBF1DC;font-family:'BusanDandi';font-weight:700;
+  width:34px;height:34px;font-size:17px;border-radius:11px;flex:none}
+.wordmark{font-family:'BusanDandi';font-weight:700;letter-spacing:-0.03em;line-height:1.05;font-size:19px}
+.tag{color:var(--muted);letter-spacing:0;line-height:1.2;font-size:10.5px;margin-top:2px;display:flex;align-items:center;gap:6px}
+.ver{color:#A79B88;font-size:9.5px;letter-spacing:0;border:1px solid var(--line);border-radius:5px;padding:1px 4px 1.5px;line-height:1.1}
+
+.tabs{display:flex;gap:2px;margin-top:13px;background:var(--line-2);border:1px solid #E6DAC3;border-radius:12px;padding:3px}
+.ptab{flex:1;height:42px;border-radius:9px;font-size:12.5px;color:#7C7061;white-space:nowrap;transition:background .12s,color .12s}
+.ptab span{color:#A79B88;font-weight:400}
+.ptab.on{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(60,45,25,.12),0 0 0 1px rgba(60,45,25,.045)}
+.ptab.on span{color:#8C8071}
+.ptab:active{background:#F3EAD9}
+
+.pills{display:flex;align-items:center;gap:7px;margin-top:9px;min-height:34px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--ink-2)}
+.pill .lab{color:var(--muted);font-size:11px}
+.pill b,.pill select{font-weight:700;color:var(--ink);font-size:12px;max-width:132px}
+.pill .car{color:#B3A794;font-size:8px;margin-left:1px;pointer-events:none}
+.pill.flat{background:transparent;border-style:dashed;color:#9B9082;font-size:11.5px}
+.pill.flat b{font-weight:400;color:#9B9082;font-size:11.5px}
+.p-count{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* 시트 무대 */
+.stage{grid-area:stage;min-height:0;display:grid;grid-template-rows:1fr auto;
+  justify-items:center;padding:10px 16px 4px;gap:6px}
+.paperbox{min-height:0;min-width:0;width:100%;display:grid;place-items:center}
+.paper{width:100%;max-width:100%;aspect-ratio:210/297;container-type:inline-size;background:var(--paper);
+  border-radius:2px;overflow:hidden;
+  box-shadow:0 12px 28px rgba(74,58,36,.13),0 1px 2px rgba(74,58,36,.10)}
+.papernote{font-size:10.5px;color:#A1968A;letter-spacing:0;padding-bottom:2px}
+
+/* 버튼 */
+.foot{grid-area:foot;display:flex;gap:8px;padding:8px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(246,240,228,0),#F6F0E4 40%);border-top:1px solid #EDE3D0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;font-weight:700;white-space:nowrap;
+  transition:transform .08s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 0 rgba(70,55,35,.03)}
+.btn.primary{background:#332B22;color:#FFF8EA;box-shadow:0 2px 6px rgba(60,45,25,.16)}
+.pbtn{height:52px;border-radius:14px;font-size:14.5px}
+.pbtn.ghost{flex:0 0 142px}
+.pbtn.primary{flex:1}
+
+/* 넓은 화면(태블릿 가로·PC) — 왼쪽 조작 패널 + 오른쪽 시트 */
+@media (min-width:900px){
+  .app{max-width:none;grid-template-columns:344px 1fr;grid-template-rows:1fr auto;
+    grid-template-areas:"head stage" "foot stage"}
+  .head{padding:26px 26px 0;border-right:1px solid var(--line);background:var(--bg-2);
+    display:flex;flex-direction:column;justify-content:center}
+  .brand{margin-bottom:2px}
+  .tabs{margin-top:18px}
+  .foot{border-top:0;background:none;padding:14px 26px 26px;border-right:1px solid var(--line);background:var(--bg-2)}
+  .stage{padding:16px 28px 20px}
+  .pbtn.ghost{flex:0 0 128px}
+}
+
+/* ── A4 시트 ── */
+.sheet-in{width:100%;height:100%;display:flex;flex-direction:column;
+  padding:4.4cqw var(--pad,4.8cqw) 3.0cqw;color:var(--w-ink);background:var(--paper)}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw}
+.eyebrow{font-size:1.55cqw;letter-spacing:.10em;color:var(--w-soft);font-weight:700;line-height:1.2}
+.stitle{font-family:'BusanDandi';font-weight:700;font-size:3.4cqw;letter-spacing:-0.035em;margin-top:.5cqw;line-height:1.1}
+.slead{font-size:1.42cqw;color:#A79B88;margin-top:.85cqw;line-height:1.25}
+.shr{display:flex;align-items:flex-end;gap:1.6cqw;padding-bottom:.1cqw;flex:none}
+.ff{display:flex;align-items:flex-end;gap:.9cqw}
+.ff .fl{font-size:1.55cqw;color:var(--w-soft);letter-spacing:.06em;padding-bottom:.15cqw}
+.ff .fl-line{display:block;height:2.4cqw;border-bottom:.15cqw solid #CBC0AB}
+.ff .fl-line.w1{width:11.6cqw}
+.ff .fl-line.w2{width:8.2cqw}
+.srule{margin-top:1.7cqw;height:0;border-top:.18cqw solid #C3B7A2}
+
+.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.9cqw 0 1.4cqw}
+
+.band{flex:none}
+.bcap{display:flex;align-items:baseline;justify-content:space-between;height:2.0cqw;line-height:1;margin-bottom:.5cqw}
+.bn{font-size:1.4cqw;color:#B5A996;font-weight:700}
+.bh{font-size:1.4cqw;color:#A49884;letter-spacing:.01em}
+
+.grow{box-sizing:content-box;display:grid;width:calc(var(--cols) * var(--cell));
+  grid-template-columns:repeat(var(--cols),var(--cell));
+  border:var(--bw) solid var(--w-grid);background:#FFFDF8}
+.cell{position:relative;width:var(--cell);height:var(--cell);overflow:hidden}
+.cell:not(.lc){box-shadow:inset calc(var(--bw) * -1) 0 0 var(--w-grid)}
+.grow .cell:not(.lr){box-shadow:inset 0 calc(var(--bw) * -1) 0 var(--w-grid)}
+.grow .cell:not(.lc):not(.lr){box-shadow:inset calc(var(--bw) * -1) 0 0 var(--w-grid),inset 0 calc(var(--bw) * -1) 0 var(--w-grid)}
+
+/* 십자 점선 보조선 — 칸의 50%를 transform 으로 옮겨 글자와 같은 페인트 단계에 둔다 */
+.cell .gx{position:absolute;left:0;right:0;top:0;height:var(--bw);opacity:var(--guide-a);
+  transform:translateY(calc(var(--cell) / 2 - var(--bw) / 2));
+  background-image:repeating-linear-gradient(90deg,var(--w-guide) 0 .5cqw,transparent .5cqw 1.25cqw)}
+.cell .gy{position:absolute;top:0;bottom:0;left:0;width:var(--bw);opacity:var(--guide-a);
+  transform:translateX(calc(var(--cell) / 2 - var(--bw) / 2));
+  background-image:repeating-linear-gradient(180deg,var(--w-guide) 0 .5cqw,transparent .5cqw 1.25cqw)}
+.sheet-in:not(.guide-mode) .cell .gx,.sheet-in:not(.guide-mode) .cell .gy{display:none}
+
+/* 첫 줄 예시 글씨 — 잉크 상자 중심을 칸 중심에 맞춘다 */
+.m{position:absolute;left:0;top:0;font-family:'GangwonModu';font-weight:400;font-size:var(--mfs);
+  line-height:1;color:#332C24;white-space:nowrap;letter-spacing:0;will-change:transform;
+  transform:translate(calc(var(--cell) / 2 - 50% + var(--dx,0em) + var(--mvx,0em)),
+                      calc(var(--cell) / 2 - var(--mfs) / 2 + var(--dy,0em) + var(--mvy,0em) + var(--bias,0em)))}
+
+/* 줄노트 */
+.lb{flex:none}
+.lline{position:relative;height:var(--lh);border-bottom:.16cqw solid #BFB29D}
+.lline .gm{position:absolute;left:0;right:0;bottom:calc(var(--mid,2.6cqw));height:.14cqw;
+  background-image:repeating-linear-gradient(90deg,var(--w-guide) 0 .34cqw,transparent .34cqw .92cqw)}
+.lline.mod .gm{display:none}
+.lline .ls{position:absolute;left:0;top:0;display:block;white-space:nowrap;
+  font-family:'GangwonModu';font-weight:400;font-size:var(--fs);line-height:1;color:#332C24;letter-spacing:0;
+  transform:translateY(calc(var(--lh) - var(--fs) * var(--k,0.86) + var(--kadj,0em)))}
+
+.sfoot{display:flex;align-items:center;justify-content:space-between;padding-top:1.6cqw;border-top:.16cqw solid #E2D8C4;
+  font-size:1.35cqw;color:#AA9E8B;letter-spacing:.02em}
+.sfoot b{font-weight:700;color:#8E8271}
+
+/* ── 인쇄: 시트만 A4 한 장 ── */
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .app{display:block!important;max-width:none;margin:0;background:#fff;height:auto}
+  .head,.foot,.papernote{display:none!important}
+  .stage{display:block!important;padding:0!important;gap:0}
+  .paperbox{display:block!important;width:210mm;height:297mm}
+  .paper{width:210mm!important;height:297mm!important;max-width:none!important;aspect-ratio:auto!important;
+    box-shadow:none!important;border-radius:0!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet-in{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 인쇄 보정 — 인쇄 렌더는 화면과 기준선이 조금 다르다. PDF 벡터 좌표로 잰 값을 단계별로 넣는다
+     (screen 의 --mvx/--mvy 는 DPR 반올림 보정이라 인쇄에서는 쓰지 않는다) */
+  .m{--mvx:0em;--mvy:0em;--bias:0em}
+  .sheet-in[data-step="s1"] .m{--mvx:-0.0098em;--mvy:-0.0094em}
+  .sheet-in[data-step="s2"] .m{--mvx:-0.0099em;--mvy:-0.0191em}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div class="brand">
+      <div class="mark">가</div>
+      <div>
+        <div class="wordmark">바른글씨</div>
+        <div class="tag">예비 초3 · 3단계 · 매일 한 장 <span class="ver" id="ver">v1.0.0</span></div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="단계">
+      <button class="ptab on" data-step="s1">1단계 <span>15mm</span></button>
+      <button class="ptab" data-step="s2">2단계 <span>13mm</span></button>
+      <button class="ptab" data-step="s3">3단계 <span>줄노트</span></button>
+    </nav>
+    <div class="pills" data-pills></div>
+  </header>
+
+  <main class="stage">
+    <div class="paperbox"><div class="paper"><div class="sheet-in" data-sheet></div></div></div>
+    <div class="papernote" data-note>A4 210 × 297mm · 인쇄하면 이대로 한 장</div>
+  </main>
+
+  <div class="foot">
+    <button class="btn ghost pbtn" data-draw><span aria-hidden="true">🎲</span>새로 뽑기</button>
+    <button class="btn primary pbtn" data-print><span aria-hidden="true">🖨️</span>인쇄하기</button>
+  </div>
+</div>
+<script src="data.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
