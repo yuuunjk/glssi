@@ -1,10 +1,10 @@
 /* 바른글씨 — 오프라인에서도 열리도록 앱 껍데기만 캐시합니다. */
-var CACHE = 'bg-v1.0.0';
+var CACHE = 'bg-v1.0.0-2';
 var SHELL = [
   './',
   './index.html',
-  './data.js?v=1.0.0',
-  './app.js?v=1.0.0',
+  './data.js?v=1.0.0-2',
+  './app.js?v=1.0.0-2',
   './manifest.webmanifest',
   './assets/GangwonModuLight-sub.woff2',
   './assets/NanumBarunGothic-sub.woff2',
@@ -13,7 +13,9 @@ var SHELL = [
   './assets/BusanDandiB-sub.woff2',
   './icons/icon-180.png',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', function (e) {

@@ -1,4 +1,4 @@
-/* 바른글씨 v1.0.0 — A4 한 장 쓰기 학습지 생성기 */
+/* 바른글씨 v1.0.0 — A4 한 장 쓰기 학습지 생성기 (묶음 = 예시 1줄 + 연습 1줄) */
 (function () {
   'use strict';
   var D = window.BG_DATA;
@@ -6,16 +6,19 @@
   var BW = 0.15;           // 칸 선 굵기(cqw) ≈ 0.32mm
   var VERSION = D.v || '1.0.0';
 
+  /* 각 묶음 = 예시 1줄 + 연습 빈 1줄 (2줄). 한 장에 들어가는 묶음 수는
+     A4 297mm 안쪽 높이(≈245.6mm)에 2줄 묶음을 넘침 없이 채운 값 — 위아래 여백 ≈ 묶음 간격 30% */
+  var S3N = { 12: 9, 9: 12 };        // 3단계 한 장 문장 수 (줄 간격별)
   var STEPS = {
-    s1: { cell: 15, cols: 12, rows: 3, bands: 4, guide: true,
+    s1: { cell: 15, cols: 12, rows: 2, bands: 6, guide: true,
           eyebrow: 'STEP 1 · 15mm 칸', title: '큰 글씨로 또박또박',
-          lead: '십자 보조선을 보며 낱말을 한 번 또박또박 쓰고, 아래 두 줄에 스스로 써 보세요.',
+          lead: '십자 보조선을 보며 낱말을 한 번 또박또박 쓰고, 아래 한 줄에 스스로 써 보세요.',
           foot: 'STEP 1 · 15mm 칸' },
-    s2: { cell: 13, cols: 14, rows: 3, bands: 5, guide: false,
+    s2: { cell: 13, cols: 14, rows: 2, bands: 7, guide: false,
           eyebrow: 'STEP 2 · 13mm 칸', title: '중간 글씨로 균형 있게',
           lead: '보조선 없이 칸의 가운데를 생각하며, 조금 더 작게 균형 있게 써 보세요.',
           foot: 'STEP 2 · 13mm 칸' },
-    s3: { bands: 6, guide: true,
+    s3: { guide: true,
           eyebrow: 'STEP 3 · 실전 줄노트', title: '실전 글씨로 자연스럽게',
           lead: '', foot: 'STEP 3 · 줄노트 12mm' }
   };
@@ -58,7 +61,7 @@
   var isS3 = function (step) { return step === 's3'; };
   function arrFor(step) { return isS3(step) ? D.sent : D.words; }
   function needCount(step) {
-    if (isS3(step)) return 8;               // 9mm 8문장까지 미리 뽑아 두고 12mm에서 6개만 사용
+    if (isS3(step)) return S3N[12] > S3N[9] ? S3N[12] : S3N[9];   // 12문장까지 미리 뽑아 두고 12mm에서는 9개만 사용
     return STEPS[step].bands;
   }
   function poolIdx(step) {
@@ -217,7 +220,7 @@
   function renderLined() {
     var st = STEPS.s3;
     var lh = state.line / MM;
-    var n = state.line === 12 ? 6 : 8;
+    var n = S3N[state.line] || S3N[12];
     var rows = (state.picks.s3 || []).slice(0, n).map(function (i) { return D.sent[i].s; });
     var maxEm = Math.max.apply(null, rows.map(widthEm));
     var fs = Math.min(lh * 0.70, 89 / maxEm);
@@ -244,7 +247,6 @@
       + '<div class="sbody">' + rows.map(function (s) {
           return '<div class="lb">'
             + '<div class="lline mod"><i class="gm"></i><span class="ls">' + esc(s) + '</span></div>'
-            + '<div class="lline"><i class="gm"></i></div>'
             + '<div class="lline"><i class="gm"></i></div>'
             + '</div>';
         }).join('') + '</div>' + footerHtml(st);
@@ -273,7 +275,7 @@
           }).join('')
         + '</select><span class="car">▼</span></div>';
     }
-    var n = isS3(step) ? (state.line === 12 ? '6문장' : '8문장') : STEPS[step].bands + '낱말';
+    var n = isS3(step) ? (S3N[state.line] || S3N[12]) + '문장' : STEPS[step].bands + '낱말';
     return '<div class="pill"><span class="lab">주제</span><select data-topic>' + opts
       + '</select><span class="car">▼</span></div>' + right
       + '<div class="p-count">' + n + '</div>';
