@@ -69,6 +69,7 @@ i{font-style:normal}
 .pill.flat{background:transparent;border-style:dashed;color:#9B9082;font-size:11.5px}
 .pill.flat b{font-weight:400;color:#9B9082;font-size:11.5px}
 .p-count{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+@media (max-width:390px){.pills{gap:5px}.pill{padding:0 8px}.p-count{font-size:10px}}
 
 /* 시트 무대 */
 .stage{grid-area:stage;min-height:0;display:grid;grid-template-rows:1fr auto;
@@ -115,11 +116,29 @@ i{font-style:normal}
 .ff{display:flex;align-items:flex-end;gap:.9cqw}
 .ff .fl{font-size:1.55cqw;color:var(--w-soft);letter-spacing:.06em;padding-bottom:.15cqw}
 .ff .fl-line{display:block;height:2.4cqw;border-bottom:.15cqw solid #CBC0AB}
-.ff .fl-line.w1{width:11.6cqw}
-.ff .fl-line.w2{width:8.2cqw}
+.ff .fl-line.w1{width:15.4cqw}
 .srule{margin-top:1.7cqw;height:0;border-top:.18cqw solid #C3B7A2}
 
-.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:1.9cqw 0 1.4cqw}
+.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;padding:1.9cqw 0 1.4cqw;gap:2.4cqw}
+
+/* ── 하루치 영역(블록) — 영역마다 며칠째인지와 날짜 쓰는 칸 ── */
+.blk{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+.bhead{flex:none;height:var(--bhh,3.0cqw);display:flex;align-items:center;justify-content:space-between;
+  border-top:.14cqw solid #E1D6C0;background:#FBF5E9;padding:0 1.1cqw}
+.sbody > .blk:first-child > .bhead{border-top:0;padding-top:0}
+.bday{display:inline-flex;align-items:center;height:1.9cqw;padding:0 .9cqw;border-radius:.55cqw;
+  background:#F3E7CF;color:#82745F;font-weight:700;font-size:1.5cqw;letter-spacing:.04em}
+.bdt{display:inline-flex;align-items:flex-end;gap:.45cqw;font-size:1.35cqw;color:#A49884;letter-spacing:.04em}
+.bdt .bd{display:block;width:2.9cqw;height:1.55cqw;border-bottom:.15cqw solid #C6BAA5}
+.bdt .bu{padding-bottom:.05cqw}
+.sheet-in[data-step="s3"]{--bhh:2.0cqw;padding-top:3.4cqw;padding-bottom:2.4cqw}
+.sheet-in[data-step="s3"] .sbody{gap:2.2cqw;padding:1.1cqw 0 1.0cqw}
+.sheet-in[data-step="s3"] .sfoot{padding-top:.9cqw}
+.sheet-in[data-step="s3"] .bday{height:1.45cqw;font-size:1.2cqw;padding:0 .7cqw}
+.sheet-in[data-step="s3"] .bdt{font-size:1.2cqw}
+.sheet-in[data-step="s3"] .bdt .bd{height:1.3cqw;border-bottom-width:.13cqw}
+.sheet-in[data-step="s3"] .bhead{border-top-width:.2cqw;border-top-color:#D8CCB6}
 
 .band{flex:none}
 .bcap{display:flex;align-items:baseline;justify-content:space-between;height:2.0cqw;line-height:1;margin-bottom:.5cqw}
@@ -211,7 +230,7 @@ i{font-style:normal}
     <button class="btn primary pbtn" data-print><span aria-hidden="true">🖨️</span>인쇄하기</button>
   </div>
 </div>
-<script src="data.js?v=1.0.0-3"></script>
-<script src="app.js?v=1.0.0-3"></script>
+<script src="data.js?v=1.0.0-4"></script>
+<script src="app.js?v=1.0.0-4"></script>
 </body>
 </html>

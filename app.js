@@ -7,16 +7,18 @@
   var VERSION = D.v || '1.0.0';
 
   /* 각 묶음 = 예시 1줄 + 연습 빈 1줄 (2줄). 한 장에 들어가는 묶음 수는
-     A4 297mm 안쪽 높이(≈245.6mm)에 2줄 묶음을 넘침 없이 채운 값 — 위아래 여백 ≈ 묶음 간격 30% */
+     A4 297mm 안쪽 높이(≈245.6mm)에 2줄 묶음을 넘침 없이 채운 값 — 위아래 여백 ≈ 묶음 간격 30%
+     한 장은 하루 3개씩 영역(블록)으로 나뉘고, 영역마다 날짜 쓰는 칸이 있다. */
+  var PER = 3;                       // 영역마다 3개 (= 하루 분량)
   var S3N = { 12: 9, 9: 12 };        // 3단계 한 장 문장 수 (줄 간격별)
   var STEPS = {
     s1: { cell: 15, cols: 12, rows: 2, bands: 6, guide: true,
           eyebrow: 'STEP 1 · 15mm 칸', title: '큰 글씨로 또박또박',
-          lead: '십자 보조선을 보며 낱말을 한 번 또박또박 쓰고, 아래 한 줄에 스스로 써 보세요.',
+          lead: '십자 보조선을 보며 낱말을 하루 3개씩, 아래 한 줄에 스스로 써 보세요.',
           foot: 'STEP 1 · 15mm 칸' },
-    s2: { cell: 13, cols: 14, rows: 2, bands: 7, guide: false,
+    s2: { cell: 13, cols: 14, rows: 2, bands: 6, guide: false,
           eyebrow: 'STEP 2 · 13mm 칸', title: '중간 글씨로 균형 있게',
-          lead: '보조선 없이 칸의 가운데를 생각하며, 조금 더 작게 균형 있게 써 보세요.',
+          lead: '보조선 없이 칸의 가운데를 생각하며, 하루 3개씩 균형 있게 써 보세요.',
           foot: 'STEP 2 · 13mm 칸' },
     s3: { guide: true,
           eyebrow: 'STEP 3 · 실전 줄노트', title: '실전 글씨로 자연스럽게',
@@ -167,8 +169,18 @@
       + '<div class="slead">' + esc(st.lead) + '</div>'
       + '</div><div class="shr">'
       + '<div class="ff"><span class="fl">이름</span><i class="fl-line w1"></i></div>'
-      + '<div class="ff"><span class="fl">날짜</span><i class="fl-line w2"></i></div>'
       + '</div></div><div class="srule"></div>';
+  }
+  /* 영역 머리 — 며칠째인지 + 그날 날짜를 쓰는 칸 */
+  function blockHeadHtml(i) {
+    return '<div class="bhead"><span class="bday">' + (i + 1) + '일차</span>'
+      + '<span class="bdt"><span class="bl">날짜</span><i class="bd wm"></i><span class="bu">월</span>'
+      + '<i class="bd wd"></i><span class="bu">일</span></span></div>';
+  }
+  function groupOf(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i += PER) out.push(list.slice(i, i + PER));
+    return out;
   }
   function footerHtml(st) {
     return '<div class="sfoot"><span>바른글씨 · 매일 한 장</span><span><b>' + esc(st.foot) + '</b> · 1쪽</span></div>';
@@ -203,11 +215,13 @@
 
     var picks = (state.picks[step] || []).slice(0, st.bands).map(function (i) { return D.words[i]; });
     sheet.innerHTML = headerHtml(st)
-      + '<div class="sbody">' + picks.map(function (p, i) {
-          return '<div class="band">'
-            + '<div class="bcap"><span class="bn">' + (i + 1) + '</span><span class="bh">' + esc(p.g) + '</span></div>'
-            + '<div class="grow">' + cellsHtml(st.cols, st.rows, p.w) + '</div>'
-            + '</div>';
+      + '<div class="sbody">' + groupOf(picks).map(function (grp, gi) {
+          return '<div class="blk">' + blockHeadHtml(gi) + grp.map(function (p, i) {
+            return '<div class="band">'
+              + '<div class="bcap"><span class="bn">' + (i + 1) + '</span><span class="bh">' + esc(p.g) + '</span></div>'
+              + '<div class="grow">' + cellsHtml(st.cols, st.rows, p.w) + '</div>'
+              + '</div>';
+          }).join('') + '</div>';
         }).join('') + '</div>' + footerHtml(st);
 
     Array.prototype.forEach.call(sheet.querySelectorAll('.m'), function (el) {
@@ -244,11 +258,13 @@
     sheet.className = 'sheet-in lined-mode guide-mode';
 
     sheet.innerHTML = headerHtml(st)
-      + '<div class="sbody">' + rows.map(function (s) {
-          return '<div class="lb">'
-            + '<div class="lline mod"><i class="gm"></i><span class="ls">' + esc(s) + '</span></div>'
-            + '<div class="lline"><i class="gm"></i></div>'
-            + '</div>';
+      + '<div class="sbody">' + groupOf(rows).map(function (grp, gi) {
+          return '<div class="blk">' + blockHeadHtml(gi) + grp.map(function (s) {
+            return '<div class="lb">'
+              + '<div class="lline mod"><i class="gm"></i><span class="ls">' + esc(s) + '</span></div>'
+              + '<div class="lline"><i class="gm"></i></div>'
+              + '</div>';
+          }).join('') + '</div>';
         }).join('') + '</div>' + footerHtml(st);
   }
 
@@ -275,7 +291,8 @@
           }).join('')
         + '</select><span class="car">▼</span></div>';
     }
-    var n = isS3(step) ? (S3N[state.line] || S3N[12]) + '문장' : STEPS[step].bands + '낱말';
+    var cnt = isS3(step) ? (S3N[state.line] || S3N[12]) : STEPS[step].bands;
+    var n = cnt + (isS3(step) ? '문장' : '낱말') + ' · 3개×' + (cnt / PER) + '일';
     return '<div class="pill"><span class="lab">주제</span><select data-topic>' + opts
       + '</select><span class="car">▼</span></div>' + right
       + '<div class="p-count">' + n + '</div>';
@@ -294,8 +311,8 @@
     sheet.style.setProperty('--guide-a', step === 's1' ? 1 : 1);
     $('[data-pills]').innerHTML = pillsHtml(step);
     $('[data-note]').textContent = isS3(step)
-      ? 'A4 210 × 297mm · ' + state.line + 'mm 줄 · 인쇄하면 이대로 한 장'
-      : 'A4 210 × 297mm · ' + STEPS[step].cell + 'mm 칸 · 인쇄하면 이대로 한 장';
+      ? 'A4 210 × 297mm · ' + state.line + 'mm 줄 · 하루 3개씩'
+      : 'A4 210 × 297mm · ' + STEPS[step].cell + 'mm 칸 · 하루 3개씩';
   }
 
   function show(step) {

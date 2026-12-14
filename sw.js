@@ -1,10 +1,10 @@
 /* 바른글씨 — 오프라인에서도 열리도록 앱 껍데기만 캐시합니다. */
-var CACHE = 'bg-v1.0.0-3';
+var CACHE = 'bg-v1.0.0-4';
 var SHELL = [
   './',
   './index.html',
-  './data.js?v=1.0.0-3',
-  './app.js?v=1.0.0-3',
+  './data.js?v=1.0.0-4',
+  './app.js?v=1.0.0-4',
   './manifest.webmanifest',
   './assets/GangwonModuLight-sub.woff2',
   './assets/NanumBarunGothic-sub.woff2',
