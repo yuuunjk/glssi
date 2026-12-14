@@ -57,7 +57,7 @@ manifest.webmanifest, sw.js   PWA(오프라인에서도 열림)
 낱말·문장은 `work/luka-writing/_build/pools.py`, 생성은 `python3 build.py`
 (글자 누락 검사 → 폰트 부분집합 → 잉크표 → `app/data.js`). 아이콘은 `_build/icons.py`.
 
-버전은 보수적으로 — 화면에는 `v1.0.0` 으로 표시하고, 캐시만 `?v=1.0.0-5` 쿼리(`index.html`)와 `CACHE = 'bg-v1.0.0-5'`(`sw.js`)로 갱신합니다.
+버전은 보수적으로 — 화면에는 `v1.0.0` 으로 표시하고, 캐시만 `?v=1.0.0-6` 쿼리(`index.html`)와 `CACHE = 'bg-v1.0.0-6'`(`sw.js`)로 갱신합니다.
 
 ## 서체
 
