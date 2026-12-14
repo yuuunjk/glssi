@@ -33,6 +33,7 @@
     topic: { s1: '전체', s2: '전체', s3: '전체' },
     guide: '보통',          // 1단계 보조선 진하기
     line: 12,               // 3단계 줄 간격(mm)
+    lguide: true,           // 3단계 줄노트 가운데 파선 보조선 켜기/끄기
     picks: { s1: [], s2: [], s3: [] },
     deck: {}                // step|주제 → 남은 뽑기 순서(인덱스)
   };
@@ -46,6 +47,7 @@
       if (o.topic) state.topic = Object.assign(state.topic, o.topic);
       if (o.guide === '보통' || o.guide === '진하게' || o.guide === '연하게') state.guide = o.guide;
       if (o.line === 12 || o.line === 9) state.line = o.line;
+      if (o.lguide === true || o.lguide === false) state.lguide = o.lguide;
       if (o.picks) state.picks = Object.assign(state.picks, o.picks);
       if (o.deck && typeof o.deck === 'object') state.deck = o.deck;
     } catch (e) { /* 저장값이 깨졌으면 기본값으로 */ }
@@ -54,7 +56,7 @@
     try {
       localStorage.setItem(LS, JSON.stringify({
         v: VERSION, step: state.step, topic: state.topic, guide: state.guide,
-        line: state.line, picks: state.picks, deck: state.deck
+        line: state.line, lguide: state.lguide, picks: state.picks, deck: state.deck
       }));
     } catch (e) { /* 사생활 보호 모드 등 저장 불가 → 무시 */ }
   }
@@ -255,7 +257,7 @@
     sheet.style.setProperty('--fs', fs.toFixed(4) + 'cqw');
     sheet.style.setProperty('--k', k.toFixed(4));
     sheet.style.setProperty('--mid', mid.toFixed(4) + 'cqw');
-    sheet.className = 'sheet-in lined-mode guide-mode';
+    sheet.className = 'sheet-in lined-mode guide-mode' + (state.lguide ? '' : ' no-guide');
 
     sheet.innerHTML = headerHtml(st)
       + '<div class="sbody">' + groupOf(rows).map(function (grp, gi) {
@@ -276,6 +278,7 @@
       return '<option' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>';
     }).join('');
     var right = '';
+    var lgd = '';
     if (step === 's1') {
       right = '<div class="pill"><span class="lab">보조선</span><select data-guide>'
         + ['보통', '진하게', '연하게'].map(function (g) {
@@ -290,12 +293,22 @@
             return '<option value="' + v + '"' + (state.line === v ? ' selected' : '') + '>' + v + 'mm</option>';
           }).join('')
         + '</select><span class="car">▼</span></div>';
+      /* 줄노트 보조선 켜기/끄기 — 예시 줄과 연습 줄 모두에 함께 적용된다 */
+      lgd = '<button class="pill tgl" data-lguide aria-pressed="' + (state.lguide ? 'true' : 'false') + '"'
+        + ' aria-label="가운데 보조선 ' + (state.lguide ? '끄기' : '켜기') + '">'
+        + '<span class="lab">보조선</span><span class="sw" aria-hidden="true"></span>'
+        + '<b>' + (state.lguide ? '켜짐' : '꺼짐') + '</b></button>';
     }
     var cnt = isS3(step) ? (S3N[state.line] || S3N[12]) : STEPS[step].bands;
     var n = cnt + (isS3(step) ? '문장' : '낱말') + ' · 3개×' + (cnt / PER) + '일';
-    return '<div class="pill"><span class="lab">주제</span><select data-topic>' + opts
-      + '</select><span class="car">▼</span></div>' + right
-      + '<div class="p-count">' + n + '</div>';
+    var countHtml = '<div class="p-count">' + n + '</div>';
+    var topicHtml = '<div class="pill"><span class="lab">주제</span><select data-topic>' + opts
+      + '</select><span class="car">▼</span></div>';
+    /* 3단계는 컨트롤이 넷이라 둘째 줄에 보조선 스위치와 문장 수를 나란히 앉힌다 */
+    if (isS3(step)) {
+      return topicHtml + right + '<div class="prow">' + lgd + countHtml + '</div>';
+    }
+    return topicHtml + right + countHtml;
   }
 
   var GC = { '보통': '#D8CCB8', '진하게': '#BBAE98', '연하게': '#E6DDCC' };
@@ -340,6 +353,7 @@
   document.addEventListener('click', function (e) {
     var tab = e.target.closest('.ptab');
     if (tab) { show(tab.getAttribute('data-step')); return; }
+    if (e.target.closest('[data-lguide]')) { state.lguide = !state.lguide; render(); save(); return; }
     if (e.target.closest('[data-draw]')) { draw(); return; }
     if (e.target.closest('[data-print]')) { window.print(); return; }
   });

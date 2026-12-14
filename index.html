@@ -60,7 +60,9 @@ i{font-style:normal}
 .ptab.on span{color:#8C8071}
 .ptab:active{background:#F3EAD9}
 
-.pills{display:flex;align-items:center;gap:7px;margin-top:9px;min-height:34px}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:7px;row-gap:6px;margin-top:9px;min-height:34px}
+/* 3단계 둘째 줄 — 보조선 스위치(왼쪽) + 문장 수(오른쪽) */
+.prow{display:flex;align-items:center;gap:7px;flex:0 0 100%}
 .pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;background:var(--card);
   border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--ink-2)}
 .pill .lab{color:var(--muted);font-size:11px}
@@ -68,8 +70,18 @@ i{font-style:normal}
 .pill .car{color:#B3A794;font-size:8px;margin-left:1px;pointer-events:none}
 .pill.flat{background:transparent;border-style:dashed;color:#9B9082;font-size:11.5px}
 .pill.flat b{font-weight:400;color:#9B9082;font-size:11.5px}
+/* 3단계 줄노트 보조선 켜기/끄기 — 한 번 누르면 바뀌는 스위치 */
+.pill.tgl{gap:7px}
+.pill.tgl .sw{flex:none;position:relative;width:24px;height:14px;border-radius:7px;background:#E0D4BE;transition:background .13s}
+.pill.tgl .sw::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;
+  background:#FFFDF8;box-shadow:0 1px 1px rgba(60,45,25,.3);transition:transform .13s}
+.pill.tgl[aria-pressed="true"] .sw{background:#4A3F31}
+.pill.tgl[aria-pressed="true"] .sw::after{transform:translateX(10px)}
+.pill.tgl[aria-pressed="false"] .lab,.pill.tgl[aria-pressed="false"] b{color:#9B9082}
+.pill.tgl[aria-pressed="false"] b{font-weight:400}
+.pill.tgl:active{background:#F3EAD9}
 .p-count{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
-@media (max-width:390px){.pills{gap:5px}.pill{padding:0 8px}.p-count{font-size:10px}}
+@media (max-width:390px){.pills{gap:5px;row-gap:5px}.prow{gap:5px}.pill{padding:0 8px}.p-count{font-size:10px}}
 
 /* 시트 무대 */
 .stage{grid-area:stage;min-height:0;display:grid;grid-template-rows:1fr auto;
@@ -173,7 +185,9 @@ i{font-style:normal}
 .lline{position:relative;height:var(--lh);border-bottom:.16cqw solid #BFB29D}
 .lline .gm{position:absolute;left:0;right:0;bottom:calc(var(--mid,2.6cqw));height:.14cqw;
   background-image:repeating-linear-gradient(90deg,var(--w-guide) 0 .34cqw,transparent .34cqw .92cqw)}
-.lline.mod .gm{display:none}
+/* 예시 줄도 연습 줄과 똑같은 가운데 파선을 글자 뒤에 깐다(글자는 그 위에 그려져 또렷하다).
+   보조선 끄기 — 예시 줄·연습 줄 모두 파선 없이 실선만 */
+.sheet-in.no-guide .lline .gm{display:none}
 .lline .ls{position:absolute;left:0;top:0;display:block;white-space:nowrap;
   font-family:'GangwonModu';font-weight:400;font-size:var(--fs);line-height:1;color:#332C24;letter-spacing:0;
   transform:translateY(calc(var(--lh) - var(--fs) * var(--k,0.86) + var(--kadj,0em)))}
@@ -230,7 +244,7 @@ i{font-style:normal}
     <button class="btn primary pbtn" data-print><span aria-hidden="true">🖨️</span>인쇄하기</button>
   </div>
 </div>
-<script src="data.js?v=1.0.0-4"></script>
-<script src="app.js?v=1.0.0-4"></script>
+<script src="data.js?v=1.0.0-5"></script>
+<script src="app.js?v=1.0.0-5"></script>
 </body>
 </html>
