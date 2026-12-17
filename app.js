@@ -28,6 +28,10 @@
 
   /* ─────────── 상태 · 저장 ─────────── */
   var LS = 'bg.v1';
+  /* 2026-12-18 — '보던 단계'만 sessionStorage 에 둔다(사용자: "모든 앱은 종료했다가 새로 열면 가장 기본적인
+     홈화면을 열도록 해"). 같은 창에서 새로고침하면 보던 단계 그대로, 앱을 끝까지 닫았다 새로 열면 1단계부터.
+     뽑아 둔 낱말·문장(picks·deck)과 보조선·줄 간격은 그대로 localStorage 다. */
+  var STEP_KEY = 'bg.step.v1';
   var state = {
     step: 's1',
     topic: { s1: '전체', s2: '전체', s3: '전체' },
@@ -43,7 +47,10 @@
       if (!raw) return;
       var o = JSON.parse(raw);
       if (!o || typeof o !== 'object') return;
-      if (o.step === 's1' || o.step === 's2' || o.step === 's3') state.step = o.step;
+      try {
+        var savedStep = sessionStorage.getItem(STEP_KEY);
+        if (savedStep === 's1' || savedStep === 's2' || savedStep === 's3') state.step = savedStep;
+      } catch (e) {}
       if (o.topic) state.topic = Object.assign(state.topic, o.topic);
       if (o.guide === '보통' || o.guide === '진하게' || o.guide === '연하게') state.guide = o.guide;
       if (o.line === 12 || o.line === 9) state.line = o.line;
@@ -55,9 +62,10 @@
   function save() {
     try {
       localStorage.setItem(LS, JSON.stringify({
-        v: VERSION, step: state.step, topic: state.topic, guide: state.guide,
+        v: VERSION, topic: state.topic, guide: state.guide,
         line: state.line, lguide: state.lguide, picks: state.picks, deck: state.deck
       }));
+      try { sessionStorage.setItem(STEP_KEY, state.step); } catch (e) {}
     } catch (e) { /* 사생활 보호 모드 등 저장 불가 → 무시 */ }
   }
 
