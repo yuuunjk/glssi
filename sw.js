@@ -1,11 +1,11 @@
 /* 바른글씨 — 오프라인에서도 열리도록 앱 껍데기만 캐시합니다. */
-/* 10 — 📱 2026-12-18 — 매니페스트 orientation을 portrait에서 any로 바꿔 기기의 회전 잠금(세로 고정/자동 회전) 설정을 따르도록 함. 화면 버전 그대로, 캐시만 올림 */
-var CACHE = 'bg-v1.0.0-10';
+/* 11 — 📱 2026-12-18 — 매니페스트 orientation 필드를 아예 제거해 안드로이드 폰 세로 고정 시에도 센서 회전(auto-rotate)이 먹도록 함. 화면 버전 그대로, 캐시만 올림 */
+var CACHE = 'bg-v1.0.0-11';
 var SHELL = [
   './',
   './index.html',
-  './data.js?v=1.0.0-10',
-  './app.js?v=1.0.0-10',
+  './data.js?v=1.0.0-11',
+  './app.js?v=1.0.0-11',
   './manifest.webmanifest',
   './assets/GangwonModuLight-sub.woff2',
   './assets/NanumBarunGothic-sub.woff2',
