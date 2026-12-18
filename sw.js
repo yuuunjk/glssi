@@ -1,11 +1,11 @@
 /* 바른글씨 — 오프라인에서도 열리도록 앱 껍데기만 캐시합니다. */
-/* 9 — 🏠 2026-12-18 — 보던 탭·화면 기억(localStorage)을 sessionStorage 로 옮겨, 앱을 끝까지 닫았다 새로 열면 기본 홈 화면부터 연다 (같은 창 새로고침은 그대로). 화면 버전 그대로, 캐시만 올림 */
-var CACHE = 'bg-v1.0.0-9';
+/* 10 — 📱 2026-12-18 — 매니페스트 orientation을 portrait에서 any로 바꿔 기기의 회전 잠금(세로 고정/자동 회전) 설정을 따르도록 함. 화면 버전 그대로, 캐시만 올림 */
+var CACHE = 'bg-v1.0.0-10';
 var SHELL = [
   './',
   './index.html',
-  './data.js?v=1.0.0-9',
-  './app.js?v=1.0.0-9',
+  './data.js?v=1.0.0-10',
+  './app.js?v=1.0.0-10',
   './manifest.webmanifest',
   './assets/GangwonModuLight-sub.woff2',
   './assets/NanumBarunGothic-sub.woff2',
